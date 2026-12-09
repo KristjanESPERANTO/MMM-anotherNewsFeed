@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.3.0](https://github.com/MMRIZE/MMM-anotherNewsFeed/compare/v1.2.1...v1.3.0) (2026-12-09)
+
+### Added
+
+* **config:** add module config schema ([6e13629](https://github.com/MMRIZE/MMM-anotherNewsFeed/commit/6e136292f97d891b69194fed9e5bc5a4c1e6e739))
+
+### Chores
+
+* update dependencies ([d2059ac](https://github.com/MMRIZE/MMM-anotherNewsFeed/commit/d2059ac5e41b0ef5a65f2c6a16d98e0af77d1318))
+* update Node.js setup action ([d868912](https://github.com/MMRIZE/MMM-anotherNewsFeed/commit/d868912860b5605da96d6f5e0686ddf60fdf98b9))
+
 ## [1.2.1](https://github.com/MMRIZE/MMM-anotherNewsFeed/compare/v1.2.0...v1.2.1) (2026-07-05)
 
 
