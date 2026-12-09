@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "feeds": {
+      "type": "array",
+      "description": "News feeds subscribed to by this module instance",
+      "default": [
+        {
+          "title": "New York Times",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+          "encoding": "UTF-8"
+        }
+      ],
+      "items": {
+        "$ref": "#/$defs/feed"
+      }
+    },
+    "feedUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Legacy single-feed option; use feeds for new configurations"
+    },
+    "showAsList": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show a static list instead of rotating through individual items"
+    },
+    "showSourceTitle": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the configured feed title"
+    },
+    "showPublishDate": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show a relative publication date"
+    },
+    "broadcastNewsFeeds": {
+      "type": "boolean",
+      "default": true,
+      "description": "Broadcast NEWS_FEED notifications with the complete item list"
+    },
+    "broadcastNewsUpdates": {
+      "type": "boolean",
+      "default": true,
+      "description": "Broadcast NEWS_FEED_UPDATE notifications for newly added items"
+    },
+    "showDescription": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show feed item descriptions"
+    },
+    "showTitleAsUrl": {
+      "type": "boolean",
+      "default": false,
+      "description": "Render item titles as links to their source articles"
+    },
+    "wrapTitle": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow item titles to wrap"
+    },
+    "wrapDescription": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow item descriptions to wrap"
+    },
+    "truncDescription": {
+      "type": "boolean",
+      "default": true,
+      "description": "Truncate descriptions to lengthDescription"
+    },
+    "lengthDescription": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 400,
+      "description": "Maximum description length in characters"
+    },
+    "hideLoading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide the module until the first feed result has loaded"
+    },
+    "reloadInterval": {
+      "type": "integer",
+      "minimum": 1000,
+      "default": 300000,
+      "description": "Default feed fetch interval in milliseconds"
+    },
+    "updateInterval": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 10000,
+      "description": "Interval between displayed items in milliseconds"
+    },
+    "animationSpeed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 2500,
+      "description": "DOM transition duration in milliseconds"
+    },
+    "maxNewsItems": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Maximum items retained after sorting; 0 means unlimited"
+    },
+    "ignoreOldItems": {
+      "type": "boolean",
+      "default": false,
+      "description": "Filter items older than ignoreOlderThan"
+    },
+    "ignoreOlderThan": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 86400000,
+      "description": "Maximum item age in milliseconds when ignoreOldItems is enabled"
+    },
+    "removeStartTags": {
+      "type": "string",
+      "enum": [
+        "",
+        "title",
+        "description",
+        "both"
+      ],
+      "default": "",
+      "description": "Fields from which configured start tags are removed"
+    },
+    "removeEndTags": {
+      "type": "string",
+      "enum": [
+        "",
+        "title",
+        "description",
+        "both"
+      ],
+      "default": "",
+      "description": "Fields from which configured end tags are removed"
+    },
+    "startTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Prefixes removed from selected item fields"
+    },
+    "endTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Suffixes removed from selected item fields"
+    },
+    "prohibitedWords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Case-insensitive title words that cause items to be filtered"
+    },
+    "scrollLength": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 500,
+      "description": "Pixels scrolled by full-article detail notifications"
+    },
+    "logFeedWarnings": {
+      "type": "boolean",
+      "default": false,
+      "description": "Log parser warnings produced while fetching feeds"
+    },
+    "dangerouslyDisableAutoEscaping": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow raw feed HTML in templates; enable only for trusted feeds"
+    },
+    "showImage": {
+      "type": "boolean",
+      "default": true,
+      "description": "Display images extracted from feed items"
+    },
+    "censorWords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Words or regular-expression fragments removed from titles and descriptions"
+    },
+    "suppressDuplicateTitles": {
+      "type": "boolean",
+      "default": false,
+      "description": "Keep only the first item for each case-insensitive title"
+    }
+  },
+  "$defs": {
+    "feed": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Optional display name for the feed"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "RSS or Atom feed URL"
+        },
+        "encoding": {
+          "type": "string",
+          "minLength": 1,
+          "default": "UTF-8",
+          "description": "Character encoding used while parsing the feed"
+        },
+        "reloadInterval": {
+          "type": "integer",
+          "minimum": 1000,
+          "description": "Feed-specific fetch interval in milliseconds"
+        }
+      }
+    }
+  }
+}
